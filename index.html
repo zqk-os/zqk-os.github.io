@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZQK — Git-Backed Memory, Budgeted AST Search &amp; Done-Gates for AI Coding Agents</title>
+  <meta name="description" content="Stop AI coding agent context blowouts, turn-20 rule drift, and vendor lock-in. Single local Go binary (Apache 2.0) with 13-language AST search, MCP server, and pre-commit test gates.">
+  <link rel="canonical" href="https://zqk.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:title" content="ZQK — Keep AI Coding Agents Inside Token Budgets &amp; Verified Scope">
+  <meta property="og:description" content="13-language token-budgeted AST search, portable Git task state across Cursor/Claude Code/Cline/Ollama, and fail-closed local test gates. 100% local Go binary, Apache 2.0.">
+  <meta property="og:url" content="https://zqk.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" crossorigin href="/assets/index-CTp61D_W.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="https://zqk.dev">
+        <img src="/zqk-logo.svg" alt="ZQK" width="28" height="28" style="height:28px;width:auto;display:block;">
+        <span>zqk v0.15.5</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#failure-modes">Why Agents Break</a>
+        <a href="#coexistence">Works With Your IDE</a>
+        <a href="https://docs.zqk.dev">Docs</a>
+        <a href="/teardown">Free Repo Audit</a>
+        <a href="/pilot">Team Pilot ($1,500)</a>
+        <a class="nav-pill" href="https://github.com/zqk-os/zqk">GitHub (Apache 2.0)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Apache 2.0 &middot; Single Zero-CGO Go Binary &middot; v0.15.5 &middot; 100% Local</span>
+          <h1 id="hero-heading">Stop AI coding agents from burning tokens, losing context, and claiming &ldquo;done&rdquo; on broken code.</h1>
+          <p class="lead">
+            ZQK is a local, Git-backed command-line engine and MCP server for Cursor, Claude Code, Cline, Windsurf, and Ollama. It gives your agents 13-language token-budgeted AST search, portable task checkpoints across models, and fail-closed pre-commit test gates.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/teardown">Get a Free 15-Min Repo Token Audit</a>
+            <a class="btn btn-secondary" href="https://github.com/zqk-os/zqk">Inspect Source on GitHub</a>
+          </div>
+          <p class="cta-note">
+            Zero Docker, zero Python runtime, zero API keys, zero cloud sync, zero trackers. Evaluating for a 10&ndash;100 engineer team? <a href="/pilot">See the $1,500 30-Day Design Partner Pilot &rarr;</a>
+          </p>
+        </div>
+
+        <div class="terminal-panel" aria-label="60-second brownfield install and setup">
+          <div class="terminal-header">
+            <div class="terminal-tabs">
+              <span class="terminal-tab">60s Existing Repo Setup</span>
+            </div>
+            <span>macOS / Linux &middot; v0.15.5</span>
+          </div>
+          <pre><code><span class="cmd-comment"># 1. Install single Go binary (Homebrew or signed release script)</span>
+<span class="cmd-prompt">$ </span>brew install zqk-os/tap/zqk
+<span class="cmd-comment"># or: curl -fsSL https://zqk.dev/install.sh | sh</span>
+
+<span class="cmd-comment"># 2. Index any existing repo in &lt;5s (zero edits to tracked files)</span>
+<span class="cmd-prompt">$ </span>cd your-repo &amp;&amp; zqk prime
+
+<span class="cmd-comment"># 3. Auto-wire Cursor, Claude Code, Cline, Windsurf, or Ollama</span>
+<span class="cmd-prompt">$ </span>zqk system agent-onboard --apply
+
+<span class="cmd-comment"># 4. Run token-budgeted 13-language AST search</span>
+<span class="cmd-prompt">$ </span>zqk grep --ast --kind func Validate --max-tokens 2000 -f compact</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three Concrete Engineering Failure Modes -->
+    <section id="failure-modes" aria-labelledby="failure-modes-heading">
+      <div class="container">
+        <h2 id="failure-modes-heading">Built for the three ways coding agents fail on production repositories</h2>
+        <p class="section-intro">
+          Prompt engineering cannot fix structural tooling gaps. ZQK replaces blind file dumps, ephemeral chat state, and advisory markdown rules with deterministic local primitives.
+        </p>
+
+        <div class="failure-grid">
+          <article class="failure-card">
+            <div class="card-kicker">01 &middot; STRUCTURAL SEARCH WITHOUT TRUNCATION BLINDNESS</div>
+            <h3>Unbudgeted <code>grep</code> Dumps vs. Blind Line Truncation</h3>
+            <p>
+              <strong>The Failure:</strong> Raw <code>grep -rn</code> floods the prompt with thousands of noisy lines, triggering lossy context compaction. Naive fixes like <code>rg | head -n 200</code> silently chop off actual struct and function definitions alphabetically.
+            </p>
+            <p>
+              <strong>How ZQK Fixes It:</strong> <code>zqk grep --ast</code> parses symbol boundaries across <strong>13+ languages</strong> (Go, TypeScript/JS, React, Vue, Python, Rust, Java, C#, C/C++, Kotlin, Swift, Ruby, PHP, Shell) with zero CGO, returning ranked declarations and signatures inside a strict <code>--max-tokens 2000</code> ceiling.
+            </p>
+          </article>
+
+          <article class="failure-card">
+            <div class="card-kicker">02 &middot; CROSS-MODEL &amp; RATE-LIMIT ESCAPE HATCH</div>
+            <h3>IDE Chat Lock-In &amp; Mid-Refactor Token Caps</h3>
+            <p>
+              <strong>The Failure:</strong> When task state lives inside a single Cursor or Claude Code chat thread, hitting a usage cap at 2:00 PM forces your engineer to re-explain the entire architecture to another tool from scratch.
+            </p>
+            <p>
+              <strong>How ZQK Fixes It:</strong> Requirements, acceptance criteria, and task state live in your repository and expose over local <code>stdio</code> MCP. Hit a Claude cap? Open Cursor, Cline, Aider, or a local Ollama model (`zqk agent launch`), run <code>zqk workflow whats-next</code>, and continue from the exact checkpoint.
+            </p>
+          </article>
+
+          <article class="failure-card">
+            <div class="card-kicker">03 &middot; FAIL-CLOSED PRE-COMMIT VERIFICATION</div>
+            <h3>Turn-20 <code>CLAUDE.md</code> Drift &amp; False &ldquo;Done&rdquo; Claims</h3>
+            <p>
+              <strong>The Failure:</strong> Markdown instruction files (<code>CLAUDE.md</code>, <code>.cursorrules</code>) are polite suggestions. After 20 turns of context compaction, agents skip tests and declare broken diffs &ldquo;complete,&rdquo; turning senior engineers into full-time AI babysitters.
+            </p>
+            <p>
+              <strong>How ZQK Fixes It:</strong> ZQK binds every work item to executable criteria and test scripts (<code>REQ &rarr; CRIT &rarr; TST</code>). Agents cannot mark work complete until <code>zqk test run</code> passes locally with exit code <code>0</code>.
+            </p>
+          </article>
+        </div>
+
+        <div class="proof-grid">
+          <div class="terminal-panel">
+            <div class="terminal-header">
+              <span>Measure Your Repo&rsquo;s Agent Search Footprint Today</span>
+              <span>100% Local &middot; Zero Telemetry</span>
+            </div>
+            <pre><code><span class="cmd-comment"># Polyglot structural AST search across TS, Python, Rust, Go</span>
+<span class="cmd-prompt">$ </span>zqk grep --ast --lang typescript,python,go --kind func HandleAuth --max-tokens 2000 -f compact
+
+<span class="cmd-comment"># Generate a 7-day agent search compliance &amp; token report</span>
+<span class="cmd-prompt">$ </span>zqk grep --roi --since 7d -f markdown
+
+<span class="cmd-comment"># Enforce minimum search discipline in CI</span>
+<span class="cmd-prompt">$ </span>zqk grep --roi --since 7d --min-compliance 80</code></pre>
+          </div>
+
+          <div class="terminal-panel">
+            <div class="terminal-header">
+              <span>Visual DAG, Gantt &amp; Task Inspector Included</span>
+              <span>Local Browser UI</span>
+            </div>
+            <pre><code><span class="cmd-comment"># Inspect requirements, test gates, and active agent work locally</span>
+<span class="cmd-prompt">$ </span>zqk ui -w
+<span class="cmd-comment"># &rarr; Opens local studio on 127.0.0.1:8080 (zero cloud dependencies)</span>
+
+<span class="cmd-comment"># Import existing GitHub Issues or Linear tickets without migrating</span>
+<span class="cmd-prompt">$ </span>zqk sync github --repo owner/repo
+<span class="cmd-prompt">$ </span>zqk sync linear --team ENG --dry-run</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Coexistence -->
+    <section id="coexistence" aria-labelledby="coexistence-heading">
+      <div class="container">
+        <h2 id="coexistence-heading">Keep your editors, models, and issue trackers&mdash;ZQK sits underneath them</h2>
+        <div class="arch-stack" role="region" aria-label="ZQK architecture stack">
+          <div class="arch-layer">
+            <div class="arch-label">Your Existing Coding Agents, Models &amp; Trackers</div>
+            <ul class="tool-pills">
+              <li>Cursor</li>
+              <li>Claude Code</li>
+              <li>Cline / Roo Code</li>
+              <li>Windsurf</li>
+              <li>Aider</li>
+              <li>Ollama / vLLM</li>
+              <li>GitHub Issues &amp; Linear</li>
+              <li>GitHub Actions CI</li>
+            </ul>
+          </div>
+          <div class="arch-connector">
+            <span class="arch-connector-arrow">&darr;</span>
+            <span>Local <code>stdio</code> / TCP MCP + Native CLI (<code>zqk prime</code>, <code>zqk grep</code>, <code>zqk test run</code>)</span>
+            <span class="arch-connector-arrow">&darr;</span>
+          </div>
+          <div class="arch-layer arch-layer-kernel">
+            <div class="arch-label">ZQK v0.15.5 &mdash; Single Local Go Binary (Apache 2.0)</div>
+            <ul class="kernel-pillars">
+              <li>
+                <strong>1. 13-Language Budgeted AST Search</strong>
+                <code>zqk grep --ast --max-tokens 2000</code>
+              </li>
+              <li>
+                <strong>2. Portable Repo Task Checkpoints</strong>
+                <code>zqk workflow whats-next</code>
+              </li>
+              <li>
+                <strong>3. Fail-Closed Test &amp; Policy Gates</strong>
+                <code>zqk test run --all</code>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Explicit Boundaries -->
+    <section id="boundaries" aria-labelledby="boundaries-heading">
+      <div class="container">
+        <h2 id="boundaries-heading">Plain-English licensing, capabilities, and security disclosures</h2>
+        <div class="honesty-grid">
+          <article class="honesty-card">
+            <h3>Apache 2.0 Core ($0 Forever)</h3>
+            <p>
+              Single-repo task graph, <code>zqk prime</code>, 13-language <code>zqk grep --ast</code>, local MCP server, pre-commit test gates, GitHub/Linear sync, and local web UI (<code>zqk ui -w</code>) are permanently <strong>Apache 2.0</strong>. Commercial fees apply only to founder-led team rollouts and multi-repo enterprise governance packs.
+            </p>
+          </article>
+
+          <article class="honesty-card">
+            <h3>13-Language Zero-CGO AST Today</h3>
+            <p>
+              In <code>v0.15.5</code>, structural <code>--ast</code> search works out of the box across Go, TypeScript, JavaScript, React/TSX, Vue, Python, Rust, Java, C#, C/C++, Kotlin, Swift, Ruby, PHP, and Shell with zero CGO or external parser daemons.
+            </p>
+          </article>
+
+          <article class="honesty-card">
+            <h3>Local-First &ne; SOC 2 Certified</h3>
+            <p>
+              ZQK executes 100% locally inside your workstation and CI runners with signed Cosign releases, zero source-code uploads, and zero hidden telemetry. Local execution minimizes third-party exposure, <strong>but ZQK does not currently hold a SOC 2 Type II or ISO 27001 attestation</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Dual CTA -->
+    <section id="get-started" aria-labelledby="get-started-heading">
+      <div class="container">
+        <h2 id="get-started-heading">Start in 60 seconds or book a repo teardown</h2>
+        <div class="dual-grid">
+          <article class="cta-card">
+            <div>
+              <div class="card-kicker">SOLO ENGINEERS &amp; OPEN-SOURCE TEAMS</div>
+              <h3>Self-Serve CLI &amp; MCP Server</h3>
+              <div class="price-tag">$0 Forever (Apache 2.0)</div>
+              <p>
+                Drop <code>zqk prime</code> and <code>zqk grep --ast</code> into your repository in under a minute with zero tracked-file edits and zero account creation.
+              </p>
+              <div class="quick-cmd">brew install zqk-os/tap/zqk &amp;&amp; zqk prime</div>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-secondary" href="https://docs.zqk.dev">Read the 60s Quickstart</a>
+            </div>
+          </article>
+
+          <article class="cta-card cta-card-team">
+            <div>
+              <div class="card-kicker">10&ndash;100 ENGINEER TEAMS</div>
+              <h3>30-Day Design Partner Pilot</h3>
+              <div class="price-tag">$1,500 Flat &middot; 1 Production Repo</div>
+              <p>
+                Start with a free 15-minute Repo Token &amp; Drift Audit, or lock a 30-day founder-supported rollout with custom pre-commit done-gates and a Day-0 vs. Day-25 ROI Scorecard.
+              </p>
+              <p class="cta-card-meta">
+                <em>Direct with founder Lance Ettl &middot; Zero auto-renewal &middot; 5-day exit.</em>
+              </p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/teardown">Get Free Repo Audit</a>
+              <a class="btn btn-secondary" href="/pilot">Pilot Terms ($1,500)</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="founder-strip">
+          <span><strong>Direct Founder Contact:</strong> Architecture, security, or pilot questions go straight to Lance Ettl&mdash;no SDRs.</span>
+          <span class="mono"><a href="mailto:zqk@zqkos.com">zqk@zqkos.com</a> &middot; <a href="https://github.com/zqk-os/zqk">github.com/zqk-os/zqk</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Apache 2.0 &middot; zqk v0.15.5 &middot; 100% Local &middot; Zero Trackers</span>
+      <span>Lance Ettl &lt;<a href="mailto:zqk@zqkos.com">zqk@zqkos.com</a>&gt;</span>
+    </div>
+  </footer>
+</body>
+</html>

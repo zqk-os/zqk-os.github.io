@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Agent Repo Context &amp; Token-Burn Teardown | zqk.dev/teardown</title>
+  <meta name="description" content="Measure how much context your AI coding agents lose to unbudgeted grep dumps, truncation blindness, and CLAUDE.md rule drift. Run locally in 60s or book a free 15-minute founder teardown.">
+  <link rel="canonical" href="https://zqk.dev/teardown">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="https://zqk.dev">
+        <img src="/zqk-logo.svg" alt="ZQK" width="28" height="28" style="height:28px;width:auto;display:block;">
+        <span>zqk /teardown</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="https://zqk.dev">&larr; zqk.dev</a>
+        <a href="#self-run">60s Local Self-Audit</a>
+        <a href="#founder-audit">Founder Teardown</a>
+        <a href="/pilot">30-Day Pilot ($1,500)</a>
+        <a href="https://github.com/zqk-os/zqk">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" aria-labelledby="teardown-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Zero Sales Pitch &middot; Reproducible Local Evidence &middot; v0.15.5</span>
+          <h1 id="teardown-heading">See exactly where Cursor &amp; Claude Code burn tokens and lose context on your repo.</h1>
+          <p class="lead">
+            Most engineering teams running AI coding agents lose 30&ndash;60% of their context window to noisy <code>grep</code> dumps, naive 200-line output truncation, and advisory <code>CLAUDE.md</code> rules that decay after turn 20. Measure it on your own repository in 60 seconds&mdash;or have me run the baseline teardown with your team live.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://calendar.app.google/VhhrKgXqrukr48Kg7">Book Free 15-Min Repo Teardown</a>
+            <a class="btn btn-secondary" href="mailto:zqk@zqkos.com?subject=ZQK%20Repo%20Teardown%20Request">Email Repo Stack to zqk@zqkos.com</a>
+          </div>
+          <p class="cta-note">
+            Your source code never leaves your machine: during a live teardown, you run the signed Apache 2.0 binary locally on screen-share (or send an anonymized public repo).
+          </p>
+        </div>
+
+        <div id="self-run" class="terminal-panel" aria-label="Self-serve 60-second audit">
+          <div class="terminal-header">
+            <span>Option A: Run Yourself Locally (Zero Signup)</span>
+            <span>Apache 2.0 &middot; v0.15.5</span>
+          </div>
+          <pre><code><span class="cmd-comment"># 1. Install zqk v0.15.5</span>
+<span class="cmd-prompt">$ </span>brew install zqk-os/tap/zqk
+
+<span class="cmd-comment"># 2. Build local AST + trigram index (zero git diff)</span>
+<span class="cmd-prompt">$ </span>cd your-repo &amp;&amp; zqk prime
+
+<span class="cmd-comment"># 3. Compare budgeted AST symbol recall vs raw grep</span>
+<span class="cmd-prompt">$ </span>zqk grep --ast --kind func --max-tokens 2000 -f compact
+
+<span class="cmd-comment"># 4. Print local search &amp; token compliance report</span>
+<span class="cmd-prompt">$ </span>zqk grep --roi --since 7d -f markdown</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder-audit" aria-labelledby="deliverables-heading">
+      <div class="container">
+        <h2 id="deliverables-heading">What your team gets from the 15-minute Founder Teardown</h2>
+        <div class="failure-grid">
+          <article class="failure-card">
+            <div class="card-kicker">DELIVERABLE 01</div>
+            <h3>Retrieval &amp; Truncation Scorecard</h3>
+            <p>
+              Side-by-side measurement on your actual language stack (TypeScript, Python, Go, Rust, Java, C#) comparing raw <code>rg</code> line truncation against <code>zqk grep --ast --max-tokens 2000</code> symbol recall.
+            </p>
+          </article>
+          <article class="failure-card">
+            <div class="card-kicker">DELIVERABLE 02</div>
+            <h3><code>CLAUDE.md</code> / <code>.cursorrules</code> Drift Map</h3>
+            <p>
+              Identification of which rules in your current prompt files are advisory prose that agents ignore under compaction&mdash;and how to turn the top 3 into fail-closed local pre-commit gates.
+            </p>
+          </article>
+          <article class="failure-card">
+            <div class="card-kicker">DELIVERABLE 03</div>
+            <h3>Keep-Forever Local Setup</h3>
+            <p>
+              Whether or not you ever book a <a href="/pilot">$1,500 30-Day Team Pilot</a>, your team keeps the Apache 2.0 <code>zqk</code> setup, MCP config, and baseline scorecard at $0.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Apache 2.0 &middot; zqk v0.15.5 &middot; 100% Local &middot; Zero Trackers</span>
+      <span>Lance Ettl &lt;<a href="mailto:zqk@zqkos.com">zqk@zqkos.com</a>&gt;</span>
+    </div>
+  </footer>
+</body>
+</html>
